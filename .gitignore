@@ -1,0 +1,17 @@
+# IA / spec-driven
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.specify/
+specs/
+especificacao-tecnica-painel-brasileirao.md
+.github/skills/
+
+# Segredos e build
+.env
+.env.*
+.dev.vars
+node_modules/
+dist/
+build/
+*.log
