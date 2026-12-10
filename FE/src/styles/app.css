@@ -1,0 +1,42 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+button, select { font: inherit; }
+.app { min-width: 0; max-width: 100%; padding: 1rem; }
+header { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.team-summary { margin: 1rem 0; }
+.summary-values { margin-left: auto; flex-wrap: wrap; }
+.block-range {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 15.5rem;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem 0 1rem;
+}
+.block-card { width: 15.5rem; scroll-snap-align: start; }
+.crest { width: 2rem; height: 2rem; object-fit: contain; }
+.crest-fallback { width: 2rem; height: 2rem; border-radius: 50%; display: inline-grid; place-items: center; font-size: 0.65rem; }
+.match-row { gap: 0.25rem; min-height: 3.25rem; }
+.round { min-width: 2rem; }
+.score { font-variant-numeric: tabular-nums; }
+.marker { min-height: 8rem; text-align: center; position: relative; }
+.marker svg { width: 100%; }
+.marker strong { position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%); }
+.marker small { display: block; }
+.objective-row { margin-top: 0.5rem; font-variant-numeric: tabular-nums; }
+footer { margin-top: 1.5rem; }
+
+@media (max-width: 600px) {
+  .app { padding: 0.75rem; }
+  .block-range { grid-auto-columns: 85%; }
+  .block-card { width: 100%; }
+  .summary-values { width: 100%; margin-left: 0; }
+}

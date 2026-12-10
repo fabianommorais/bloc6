@@ -11,7 +11,13 @@ especificacao-tecnica-painel-brasileirao.md
 .env
 .env.*
 .dev.vars
+BE/.dev.vars
 node_modules/
+BE/.wrangler/
 dist/
 build/
 *.log
+coverage/
+*.tsbuildinfo
+FE/vite.config.js
+FE/vite.config.d.ts

@@ -1,0 +1,14 @@
+name = "painel-brasileirao"
+main = "src/index.ts"
+compatibility_date = "2026-12-10"
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[kv_namespaces]]
+binding = "DATA"
+id = "replace-with-kv-id"
+
+[[r2_buckets]]
+binding = "CRESTS"
+bucket_name = "replace-with-r2-bucket"
