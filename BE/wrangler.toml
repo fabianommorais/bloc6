@@ -7,8 +7,8 @@ crons = ["*/30 * * * *"]
 
 [[kv_namespaces]]
 binding = "DATA"
-id = "replace-with-kv-id"
+id = "1ab45f7197094a7693b6cf983490001b"
 
 [[r2_buckets]]
 binding = "CRESTS"
-bucket_name = "replace-with-r2-bucket"
+bucket_name = "bloc6-crests"
