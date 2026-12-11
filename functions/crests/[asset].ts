@@ -9,6 +9,6 @@ interface EventContext {
   env: Env;
 }
 
-export function onRequest(context: EventContext): Promise<Response> {
+export function onRequestGet(context: EventContext): Promise<Response> {
   return context.env.BLOC6_WORKER.fetch(context.request);
 }
