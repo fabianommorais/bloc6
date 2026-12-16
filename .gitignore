@@ -15,8 +15,3 @@ node_modules/
 dist/
 build/
 *.log
-.wrangler/
-
-# Cache vite
-.vite/
-FE/.vite/
