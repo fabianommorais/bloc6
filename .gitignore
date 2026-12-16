@@ -21,3 +21,4 @@ coverage/
 *.tsbuildinfo
 FE/vite.config.js
 FE/vite.config.d.ts
+FE/.vite/
