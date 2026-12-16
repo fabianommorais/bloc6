@@ -12,22 +12,22 @@ export default function App() {
   const [data, setData] = useState<DataDocument | null>(null);
   const [objectives, setObjectives] = useState<ObjectivesDocument | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [selected, setSelected] = useState(() => window.location.hash.slice(1).toUpperCase() || "BOT");
+  const [selected, setSelected] = useState(() => window.location.hash.slice(1).toUpperCase() || "PAL");
   const [mode, setMode] = useState<"light" | "dark">(() => window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
   useEffect(() => {
     const initialHash = window.location.hash.slice(1).toLowerCase();
     if (!initialHash) {
-      window.history.replaceState(null, "", "#bot");
-      setSelected("BOT");
+      window.history.replaceState(null, "", "#pal");
+      setSelected("PAL");
     }
     loadData().then((loaded) => {
       setData(loaded.data);
       setObjectives(loaded.objectives);
       const fromHash = window.location.hash.slice(1).toUpperCase();
       if (!Object.prototype.hasOwnProperty.call(loaded.data.teams, fromHash)) {
-        window.history.replaceState(null, "", "#bot");
-        setSelected("BOT");
+        window.history.replaceState(null, "", "#pal");
+        setSelected("PAL");
       }
     }).catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Falha ao carregar."));
   }, []);
@@ -36,8 +36,8 @@ export default function App() {
     const onHashChange = () => {
       const hash = window.location.hash.slice(1).toUpperCase();
       if (!hash || (data && !data.teams[hash])) {
-        window.history.replaceState(null, "", "#bot");
-        setSelected("BOT");
+        window.history.replaceState(null, "", "#pal");
+        setSelected("PAL");
         return;
       }
       setSelected(hash);
@@ -46,7 +46,7 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [data]);
 
-  const teamCode = data && data.teams[selected] ? selected : data ? "BOT" : selected;
+  const teamCode = data && data.teams[selected] ? selected : data ? "PAL" : selected;
   const blocks = useMemo(() => {
     if (!data || !objectives) return [];
     const targets = objectivesByBlock(objectives.totals);
