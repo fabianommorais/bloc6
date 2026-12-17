@@ -1,0 +1,15 @@
+name = "painel-brasileirao"
+main = "src/index.ts"
+compatibility_date = "2026-12-10"
+workers_dev = false
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[kv_namespaces]]
+binding = "DATA"
+id = "1ab45f7197094a7693b6cf983490001b"
+
+[[r2_buckets]]
+binding = "CRESTS"
+bucket_name = "bloc6-crests"
